@@ -312,7 +312,7 @@ The build is a static site. On Vercel, Netlify or Render, use `npm run build` as
 
 ## Known limitations
 
-- Designed for desktop play with a mouse or keyboard; touch devices are supported but not fully tested.
+- Designed for desktop play with a mouse or keyboard; touch devices are supported.
 - High scores are stored per browser; there is no online leaderboard.
 - Background audio is a drum beat only.
 
@@ -333,4 +333,4 @@ In-game graphics are drawn with canvas code, and sound effects are generated wit
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
