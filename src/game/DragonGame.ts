@@ -565,7 +565,7 @@ export class DragonGame {
     this.audio.playPearlPickup();
     if (pickup.kind === 'pearl') {
       this.score += 100;
-      this.targetSegmentCount = Math.min(46, this.targetSegmentCount + 1);
+      this.targetSegmentCount = Math.min(52, this.targetSegmentCount + 1);
       this.particles.addText(pickup.x, pickup.y, '+100 PEARL', '#4cc9f0', 0.9);
     } else if (pickup.kind === 'hongbao') {
       this.score += 250;
