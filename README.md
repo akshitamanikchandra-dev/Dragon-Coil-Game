@@ -2,6 +2,8 @@
 
 > Coil your dragon around mischievous spirits and keep the neighbourhood parade dancing.
 
+**▶ [Play the live demo](https://dragon-coil-game.onrender.com/)**
+
 A browser-based 2D arcade game built with **TypeScript** and the **HTML5 Canvas API**. You guide Ember, a young dragon leading her neighbourhood’s Lunar New Year parade, and catch spirits by closing loops with her own body.
 
 ![Gameplay: Ember about to close a loop around a spirit](docs/screenshots/03-gameplay.png)
@@ -292,4 +294,3 @@ In-game graphics are drawn with canvas code, and sound effects are generated wit
 ## License
 
 Released under the [MIT License](LICENSE).
- 
