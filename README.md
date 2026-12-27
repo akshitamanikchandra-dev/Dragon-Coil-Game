@@ -1,15 +1,37 @@
-# 🐉 DRAGON COIL — Lunar New Year Arcade
+<div align="center">
 
-> Coil your dragon around mischievous spirits and keep the neighbourhood parade dancing.
+# 🐉 DRAGON COIL
+### Lunar New Year Arcade
 
-**▶ [Play the live demo](https://dragon-coil-game.onrender.com/)**
+*Coil your dragon around mischievous spirits and keep the neighbourhood parade dancing.*
 
-A browser-based 2D arcade game built with **TypeScript** and the **HTML5 Canvas API**. You guide Ember, a young dragon leading her neighbourhood’s Lunar New Year parade, and catch spirits by closing loops with her own body.
+[![Play Live](https://img.shields.io/badge/▶_Play_Live-e63946?style=for-the-badge)](https://dragon-coil-game.onrender.com/)
 
-![Gameplay: Ember about to close a loop around a spirit](docs/screenshots/03-gameplay.png)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![HTML5 Canvas](https://img.shields.io/badge/HTML5_Canvas-E34F26?style=flat-square&logo=html5&logoColor=white)
+![Web Audio](https://img.shields.io/badge/Web_Audio_API-ffb703?style=flat-square)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-06d6a0?style=flat-square)](LICENSE)
+
+<img src="docs/screenshots/demo.gif" alt="Ember looping spirits" width="720">
+
+</div>
+
+---
+
+A browser-based 2D arcade game in which you guide **Ember**, a young dragon leading her neighbourhood’s Lunar New Year parade. There are no bullets: **your body is the weapon.** Circle a spirit, cross your own trail, and it is caught.
+
+## ✨ Highlights
+
+| 🐉 Loop to capture | 👹 Boss battle | 🎆 Festival finale |
+| --- | --- | --- |
+| Movement is both attack and defence | The Great Spirit charges and summons imps | Fireworks after the first boss, then endless play |
+| **🥁 Live drum beat** | **🧧 Festive pickups** | **📱 Touch ready** |
+| Synthesised in the browser, faster for the boss | Hongbao, dumplings and pearls | On-screen Dash button on touch devices |
 
 ## Contents
 
+- [Highlights](#-highlights)
 - [Overview and objectives](#overview-and-objectives)
 - [Festival theme and concept](#festival-theme-and-concept)
 - [Features](#features)
@@ -18,6 +40,7 @@ A browser-based 2D arcade game built with **TypeScript** and the **HTML5 Canvas 
 - [Screenshots](#screenshots)
 - [Technology stack](#technology-stack)
 - [System architecture](#system-architecture)
+- [Technical highlights](#technical-highlights)
 - [Project structure](#project-structure)
 - [Installation and execution](#installation-and-execution)
 - [Troubleshooting](#troubleshooting)
@@ -145,17 +168,26 @@ The combo rises with every spirit caught by a loop or hit by a dash, and resets 
 
 ## Screenshots
 
-| Title screen | Practice round |
-| --- | --- |
-| ![Title screen](docs/screenshots/01-title.png) | ![Practice round](docs/screenshots/02-tutorial.png) |
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/screenshots/01-title.png" alt="Title screen"><br><sub><b>Title screen</b></sub></td>
+<td align="center" width="50%"><img src="docs/screenshots/02-tutorial.png" alt="Practice round"><br><sub><b>Practice round</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/screenshots/03-gameplay.png" alt="Closing a loop"><br><sub><b>Closing a loop</b></sub></td>
+<td align="center" width="50%"><img src="docs/screenshots/06-boss.png" alt="The Great Spirit"><br><sub><b>The Great Spirit</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/screenshots/05-upgrade.png" alt="Choosing a blessing"><br><sub><b>Choosing a blessing</b></sub></td>
+<td align="center" width="50%"><img src="docs/screenshots/07-finale.png" alt="Festival finale"><br><sub><b>Festival finale</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/screenshots/04-pause.png" alt="Pause menu"><br><sub><b>Pause menu</b></sub></td>
+<td align="center" width="50%"><img src="docs/screenshots/08-game-over.png" alt="Run summary"><br><sub><b>Run summary</b></sub></td>
+</tr>
+</table>
 
-| Gameplay | Pause menu |
-| --- | --- |
-| ![Gameplay](docs/screenshots/03-gameplay.png) | ![Pause menu](docs/screenshots/04-pause.png) |
-
-| Blessing selection | Run summary |
-| --- | --- |
-| ![Blessing selection](docs/screenshots/05-upgrade.png) | ![Run summary](docs/screenshots/06-game-over.png) |
+<div align="center"><img src="docs/screenshots/09-mobile.png" alt="Touch layout with Dash button" width="260"><br><sub><b>Touch layout with Dash button</b></sub></div>
 
 ## Technology stack
 
@@ -199,6 +231,14 @@ flowchart LR
 **Game phases:** `title`, `tutorial`, `playing`, `upgrade`, `paused`, `gameover`, `finale`.
 
 **Loop detection:** when the head comes within 28 px of a body segment (skipping the first eight), the segments between them form a polygon. A ray-casting point-in-polygon test finds the spirits inside, with a 55 px tolerance around the centre.
+
+## Technical highlights
+
+- **Loops from movement:** the body trail becomes a polygon, tested with ray casting, so any loop shape works.
+- **Forgiving capture:** a tolerance around the loop’s centre and a live green preview make near misses readable.
+- **Frame-based timing:** movement uses delta time, capped to avoid jumps after a stalled frame.
+- **No media files for play:** graphics are drawn on the canvas and audio is synthesised.
+- **Separated concerns:** game logic, interface, audio and particles live in separate modules with shared types.
 
 ## Project structure
 
@@ -293,4 +333,4 @@ In-game graphics are drawn with canvas code, and sound effects are generated wit
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
