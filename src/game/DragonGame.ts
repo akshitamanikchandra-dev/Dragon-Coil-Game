@@ -38,6 +38,8 @@ export class DragonGame {
   private loopCooldown = 0;
   private magnetRadius = 95;
   private dashHitIds = new Set<number>();
+  private finaleShown = false;
+  private finalePending = false;
 
   private hp = 5;
   private maxHp = 5;
@@ -148,6 +150,8 @@ export class DragonGame {
     this.pointerY = this.height / 2;
     this.keys.clear();
     this.dashHitIds.clear();
+    this.finaleShown = false;
+    this.finalePending = false;
     this.tutorialActive = false;
     this.resetDragon();
 
@@ -282,6 +286,9 @@ export class DragonGame {
     }
 
     if (this.phase !== 'playing') {
+      if (this.phase === 'finale' && Math.random() < 0.08) {
+        this.particles.spawnFirework(Math.random() * this.width, Math.random() * this.height * 0.6, 40);
+      }
       this.particles.update(dt);
       return;
     }
@@ -305,6 +312,8 @@ export class DragonGame {
       this.emitHud();
       return;
     }
+
+    this.audio.updateDrums(dt, this.enemies.some((enemy) => enemy.kind === 'boss'));
 
     const speed = this.dashTimer > 0 ? this.baseSpeed * 2.15 : this.baseSpeed;
     if (kx !== 0 || ky !== 0) {
@@ -336,7 +345,9 @@ export class DragonGame {
 
       this.pickupTimer -= dt;
       if (this.pickupTimer <= 0 && this.pickups.length < 7) {
-        this.spawnPickup(Math.random() < 0.22 ? 'hongbao' : 'pearl');
+        const roll = Math.random();
+        const hurt = this.hp < this.maxHp;
+        this.spawnPickup(hurt && roll < 0.08 ? 'dumpling' : roll < 0.3 ? 'hongbao' : 'pearl');
         this.pickupTimer = 2.1;
       }
     }
@@ -364,6 +375,12 @@ export class DragonGame {
     this.updateEnemies(dt);
     if (this.phase !== 'playing') return;
     this.particles.update(dt);
+
+    if (this.finalePending) {
+      this.finalePending = false;
+      this.setPhase('finale');
+      return;
+    }
 
     if (!this.tutorialActive && this.waveKills >= this.waveTargetKills) {
       this.completeWave();
@@ -551,6 +568,10 @@ export class DragonGame {
     const index = this.enemies.findIndex((entry) => entry.id === enemy.id);
     if (index !== -1) this.enemies.splice(index, 1);
     this.enemiesBanished++;
+    if (enemy.kind === 'boss' && !this.finaleShown) {
+      this.finaleShown = true;
+      this.finalePending = true;
+    }
     this.waveKills++;
     const points = enemy.kind === 'boss' ? 800 : enemy.kind === 'charger' ? 220 : 120;
     this.score += points;
@@ -604,6 +625,7 @@ export class DragonGame {
     const roll = Math.random();
     if (this.wave % 3 === 0 && !this.enemies.some((enemy) => enemy.kind === 'boss') && this.waveKills === 0) {
       kind = 'boss';
+      this.particles.addText(this.width / 2, this.height * 0.3, 'THE GREAT SPIRIT ARRIVES!', '#ff4d4d', 1.6);
     } else if (roll < 0.25) {
       kind = 'firecracker';
     } else if (this.wave >= 2 && roll < 0.48) {
@@ -655,7 +677,7 @@ export class DragonGame {
         continue;
       }
 
-      if (enemy.kind === 'charger') {
+      if (enemy.kind === 'charger' || enemy.kind === 'boss') {
         enemy.chargeTimer -= dt;
         if (enemy.chargeTimer <= 0.5 && enemy.chargeTimer > 0 && enemy.telegraphX === undefined) {
           enemy.telegraphX = dx / distance;
@@ -668,13 +690,14 @@ export class DragonGame {
             enemy.chargeTimer = 2.2;
             enemy.telegraphX = undefined;
             enemy.telegraphY = undefined;
+            if (enemy.kind === 'boss' && this.enemies.length < 12) this.summonImps(enemy.x, enemy.y);
           }
         } else {
           enemy.x += (dx / distance) * 75 * dt;
           enemy.y += (dy / distance) * 75 * dt;
         }
       } else {
-        const speed = enemy.kind === 'boss' ? 88 : enemy.kind === 'firecracker' ? 95 : 112 + this.wave * 6;
+        const speed = enemy.kind === 'firecracker' ? 95 : 112 + this.wave * 6;
         enemy.x += (dx / distance) * speed * dt;
         enemy.y += (dy / distance) * speed * dt;
       }
@@ -700,6 +723,21 @@ export class DragonGame {
         }
       }
     }
+  }
+
+  private summonImps(x: number, y: number): void {
+    for (const offset of [-50, 50]) {
+      this.enemies.push({
+        id: this.nextId++, kind: 'imp', x: x + offset, y, vx: 0, vy: 0,
+        radius: 16, hp: 1, maxHp: 1, chargeTimer: 0, hitFlash: 0,
+      });
+    }
+  }
+
+  public continueAfterFinale(): void {
+    if (this.phase !== 'finale') return;
+    this.keys.clear();
+    this.setPhase('playing');
   }
 
   private completeWave(): void {
@@ -922,7 +960,7 @@ export class DragonGame {
   private renderEnemies(ctx: CanvasRenderingContext2D): void {
     for (const enemy of this.enemies) {
       ctx.save();
-      if (enemy.kind === 'charger' && enemy.telegraphX !== undefined && enemy.telegraphY !== undefined) {
+      if ((enemy.kind === 'charger' || enemy.kind === 'boss') && enemy.telegraphX !== undefined && enemy.telegraphY !== undefined) {
         ctx.strokeStyle = 'rgba(255, 77, 77, 0.55)';
         ctx.lineWidth = 3;
         ctx.setLineDash([8, 6]);
@@ -1137,7 +1175,7 @@ export class DragonGame {
       this.pointerX = event.clientX;
       this.pointerY = event.clientY;
       this.usePointer = true;
-      this.triggerDash();
+      if (event.pointerType !== 'touch') this.triggerDash();
     });
   }
 }

@@ -1,13 +1,13 @@
 # 🐉 DRAGON COIL — Lunar New Year Arcade
- 
+
 > Coil your dragon around mischievous spirits and keep the neighbourhood parade dancing.
- 
+
 A browser-based 2D arcade game built with **TypeScript** and the **HTML5 Canvas API**. You guide Ember, a young dragon leading her neighbourhood’s Lunar New Year parade, and catch spirits by closing loops with her own body.
- 
+
 ![Gameplay: Ember about to close a loop around a spirit](docs/screenshots/03-gameplay.png)
- 
+
 ## Contents
- 
+
 - [Overview and objectives](#overview-and-objectives)
 - [Festival theme and concept](#festival-theme-and-concept)
 - [Features](#features)
@@ -22,24 +22,24 @@ A browser-based 2D arcade game built with **TypeScript** and the **HTML5 Canvas 
 - [Known limitations](#known-limitations)
 - [Credits and references](#credits-and-references)
 - [License](#license)
- 
+
 ## Overview and objectives
- 
+
 Dragon Coil is an endless, wave-based arcade game. Instead of shooting, you defeat spirits mainly by **drawing a loop around them with your body**, which makes movement both your attack and your defence.
- 
+
 The project set out to:
- 
+
 1. Turn the dragon dance into the core mechanic, not just the artwork.
 2. Be learnable in under a minute, with a safe practice round.
 3. Stay varied through new enemy types, a boss every third wave and a choice of upgrades.
 4. Run in a browser with no backend and no game engine.
- 
+
 ## Festival theme and concept
- 
+
 **Festival: Lunar New Year (春节), with the dragon dance (舞龙) at its centre.**
- 
+
 The festival marks a fresh start, celebrated with family, lanterns and parades. In many communities, dragon dancers move to the beat of drums as a wish for good fortune. In the game, Ember’s winding body is the dancing dragon, and the courtyard is her parade route.
- 
+
 | Festival element | In the game |
 | --- | --- |
 | Dragon dance | You steer a long, segmented dragon and coil it to catch spirits |
@@ -49,9 +49,9 @@ The festival marks a fresh start, celebrated with family, lanterns and parades. 
 | Pearls | Pickup that makes the dragon longer, echoing the pearl that leads the dance |
 | Firecrackers | Spirit that explodes when caught and damages those nearby |
 | Red and gold | The main colours of the dragon and interface |
- 
+
 ## Features
- 
+
 - Loop-capture combat with a live dashed preview that turns **green** when a spirit is inside
 - Dash move with a cooldown bar and brief invulnerability
 - Four spirit types, including a telegraphed charger and a boss with a health bar
@@ -59,68 +59,70 @@ The festival marks a fresh start, celebrated with family, lanterns and parades. 
 - Combo scoring that rewards catching several spirits without getting hit
 - Guided, skippable practice round for first-time players
 - Particle fireworks, shockwave rings, floating score text and screen shake
-- Sound effects synthesised in real time, with a mute button
+- Synthesised drum beat (faster during boss fights) and sound effects, with a mute button
+- Festival finale with fireworks after the first boss, then endless play
+- Dash button on touch devices
 - Pause menu, run summary and a high score saved in the browser
 - Fills the window and renders sharply on high-DPI screens
- 
+
 ## How to play
- 
+
 ### Goal
- 
+
 Catch the number of spirits shown for each wave. Survive as long as you can and set a high score. You start with 5 hearts, and the run ends when all are lost.
- 
+
 ### Controls
- 
+
 | Action | Mouse / pointer | Keyboard |
 | --- | --- | --- |
 | Steer | Move the pointer | `W` `A` `S` `D` or arrow keys |
-| Dash | Click | `Space` |
+| Dash | Click, or the **DASH** button on touch devices | `Space` |
 | Pause / resume | **Pause** button | `Esc` or `P` |
 | Mute / unmute | **Sound** button | — |
- 
+
 ### Closing a loop
- 
+
 1. Steer Ember around one or more spirits.
 2. Bring her head back to touch her own body.
 3. Spirits inside the loop (or very near its centre) are caught.
- 
+
 Crossing your own body is safe. An empty loop does nothing.
- 
+
 ## Gameplay mechanics
- 
+
 ### Spirits
- 
+
 | Spirit | Appears | Health | Behaviour | Points |
 | --- | --- | --- | --- | --- |
 | Imp | From wave 1 | 1 | Chases Ember and speeds up each wave | 120 |
 | Firecracker | From wave 1 | 1 | Chases Ember; when looped, blasts nearby spirits | 120 |
 | Charger | From wave 2 | 2 | Shows a dashed warning line, then lunges | 220 |
-| Boss | Every 3rd wave | 9 | Slow and large; takes 3 loops or 5 dashes, and always drops a dumpling | 800 |
- 
+| Boss | Every 3rd wave | 9 | Charges after a warning line and summons imps; takes 3 loops or 5 dashes, and always drops a dumpling | 800 |
+
 A loop deals 3 damage. A dash deals 3 damage, or 2 against the boss. Bumping a spirit costs one heart and grants a short invulnerability window.
- 
+
 ### Pickups
- 
+
 | Pickup | Effect | Source |
 | --- | --- | --- |
 | Pearl | +100 points, dragon grows by one segment | Appears in the courtyard |
 | Hongbao | +250 points, cuts 0.6 s from the Dash cooldown | Courtyard and defeated spirits |
-| Dumpling | +300 points, restores one heart | Dropped by the boss |
- 
+| Dumpling | +300 points, restores one heart | Dropped by the boss; rarely appears in the courtyard when you are hurt |
+
 Nearby pickups are pulled towards Ember. They disappear after 16 seconds.
- 
+
 ### Dash
- 
+
 Dash lasts 0.24 s at 2.15× speed, with a base cooldown of 1.6 s.
- 
+
 ### Waves
- 
+
 | Wave | 1 | 2 | 3 | 4 | Each later wave |
 | --- | --- | --- | --- | --- | --- |
 | Spirits to catch | 10 | 18 | 22 | 26 | +4 |
- 
+
 ### Blessings
- 
+
 | Blessing | Effect |
 | --- | --- |
 | 🐉 Imperial Dragon Tail | +6 segments, for wider loops |
@@ -128,33 +130,33 @@ Dash lasts 0.24 s at 2.15× speed, with a base cooldown of 1.6 s.
 | 🔥 Phoenix Surge | 28% shorter Dash cooldown (minimum 0.65 s) |
 | 💚 Jade Longevity | +1 maximum heart and restore 2 hearts |
 | 🔮 Pearl Magnetism | Larger pickup pull radius |
- 
+
 ### Scoring
- 
+
 On top of the points for each defeated spirit, a loop earns a bonus:
- 
+
 ```text
 bonus = spirits caught in the loop × 150 × max(1, floor(combo / 2))
 ```
- 
+
 The combo rises with every spirit caught by a loop or hit by a dash, and resets when you lose a heart.
- 
+
 ## Screenshots
- 
+
 | Title screen | Practice round |
 | --- | --- |
 | ![Title screen](docs/screenshots/01-title.png) | ![Practice round](docs/screenshots/02-tutorial.png) |
- 
+
 | Gameplay | Pause menu |
 | --- | --- |
 | ![Gameplay](docs/screenshots/03-gameplay.png) | ![Pause menu](docs/screenshots/04-pause.png) |
- 
+
 | Blessing selection | Run summary |
 | --- | --- |
 | ![Blessing selection](docs/screenshots/05-upgrade.png) | ![Run summary](docs/screenshots/06-game-over.png) |
- 
+
 ## Technology stack
- 
+
 | Area | Tool |
 | --- | --- |
 | Language | TypeScript (strict mode) |
@@ -164,13 +166,13 @@ The combo rises with every spirit caught by a loop or hit by a dash, and resets 
 | Storage | `localStorage` (high score, tutorial status) |
 | Build and dev server | Vite 6 |
 | Package manager | npm |
- 
+
 There are no runtime dependencies; TypeScript and Vite are used only for development.
- 
+
 ## System architecture
- 
+
 The game runs entirely on the client. `DragonGame` owns the state and loop, and reports changes to `UIManager` through callbacks. The UI calls public methods on the game in return.
- 
+
 ```mermaid
 flowchart LR
     Input[Mouse and keyboard] --> Game[DragonGame<br/>state and game loop]
@@ -183,21 +185,21 @@ flowchart LR
     Game --> Audio[DragonAudio<br/>Web Audio]
     Game <--> Store[(localStorage)]
 ```
- 
+
 **Each frame** (`requestAnimationFrame`, with delta time capped at 50 ms):
- 
+
 1. Read input and move the head.
 2. Pull the body segments along behind it.
 3. Check for a closed loop.
 4. Update spawns, pickups, spirits, collisions and effects.
 5. Render the scene and update the HUD.
- 
-**Game phases:** `title`, `tutorial`, `playing`, `upgrade`, `paused`, `gameover`.
- 
+
+**Game phases:** `title`, `tutorial`, `playing`, `upgrade`, `paused`, `gameover`, `finale`.
+
 **Loop detection:** when the head comes within 28 px of a body segment (skipping the first eight), the segments between them form a polygon. A ray-casting point-in-polygon test finds the spirits inside, with a 55 px tolerance around the centre.
- 
+
 ## Project structure
- 
+
 ```text
 .
 ├── docs/
@@ -206,7 +208,7 @@ flowchart LR
 │   └── favicon.svg
 ├── src/
 │   ├── audio/
-│   │   └── DragonAudio.ts    # Synthesised sound effects
+│   │   └── DragonAudio.ts    # Synthesised drums and sound effects
 │   ├── engine/
 │   │   └── ParticleSystem.ts # Particles, rings, floating text
 │   ├── game/
@@ -225,69 +227,69 @@ flowchart LR
 ├── LICENSE
 └── README.md
 ```
- 
+
 ## Installation and execution
- 
+
 ### Prerequisites
- 
+
 - [Node.js](https://nodejs.org/) 18, 20, or 22 and later
 - npm (bundled with Node.js)
 - A modern desktop browser
- 
+
 ### Run locally
- 
+
 ```bash
 git clone https://github.com/akshitamanikchandra-dev/Dragon-Coil-Game.git
 cd Dragon-Coil-Game
 npm install
 npm run dev
 ```
- 
+
 Open the address shown in the terminal (usually `http://localhost:5173`).
- 
+
 ### Scripts
- 
+
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Start the development server |
 | `npm run typecheck` | Check types without building |
 | `npm run build` | Type-check and create a production build in `dist/` |
 | `npm run preview` | Serve the production build locally |
- 
+
 ### Deployment
- 
+
 The build is a static site. On Vercel, Netlify or Render, use `npm run build` as the build command and `dist` as the output directory. The app expects to be served from the domain root. For GitHub Pages, change `base` in `vite.config.ts` to `'/Dragon-Coil-Game/'` and update the favicon path in `index.html`.
- 
+
 ## Troubleshooting
- 
+
 | Problem | Fix |
 | --- | --- |
 | No sound | Click inside the page first (browsers block audio until you interact), and check the **Sound** button |
 | Practice round does not appear | It shows only once. Clear the site’s local storage to see it again |
 | Blank page after opening `index.html` directly | Run `npm run dev` or `npm run preview` instead |
- 
+
 ## Known limitations
- 
-- Designed for desktop play with a mouse or keyboard; touch devices are not fully tested.
+
+- Designed for desktop play with a mouse or keyboard; touch devices are supported but not fully tested.
 - High scores are stored per browser; there is no online leaderboard.
-- There is no background music.
- 
+- Background audio is a drum beat only.
+
 ## Credits and references
- 
+
 **Author:** Akshita Manik Chandra
- 
+
 | Resource | Use | License |
 | --- | --- | --- |
 | [Cinzel](https://fonts.google.com/specimen/Cinzel) | Display font, loaded from Google Fonts | SIL Open Font License |
 | [Inter](https://fonts.google.com/specimen/Inter) | Interface font, loaded from Google Fonts | SIL Open Font License |
 | [Vite](https://vite.dev/) | Build tool | MIT |
 | [TypeScript](https://www.typescriptlang.org/) | Language and compiler | Apache 2.0 |
- 
+
 In-game graphics are drawn with canvas code, and sound effects are generated with the Web Audio API, so no external image or audio files are used. Emoji icons are rendered by the player’s system font.
- 
+
 **References:** [Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) · [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
- 
+
 ## License
- 
+
 Released under the [MIT License](LICENSE).
  

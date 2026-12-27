@@ -45,6 +45,7 @@ export class UIManager {
             <button class="icon-btn" id="btn-pause">⏸ Pause</button>
           </div>
         </div>
+        <button class="dash-btn" id="btn-dash">DASH</button>
       </div>
       <div id="overlay-layer" class="center-overlay"></div>
     `;
@@ -63,6 +64,7 @@ export class UIManager {
     this.muteButton.addEventListener('click', () => {
       this.muteButton.textContent = this.game.toggleMute() ? '🔇 Muted' : '🔊 Sound';
     });
+    this.root.querySelector('#btn-dash')!.addEventListener('pointerdown', () => this.game.triggerDash());
     this.root.querySelector('#btn-pause')!.addEventListener('click', () => this.game.togglePause());
   }
 
@@ -76,6 +78,8 @@ export class UIManager {
     } else if (phase === 'paused') {
       this.hudEl.classList.remove('hidden');
       this.renderPause();
+    } else if (phase === 'finale') {
+      this.renderFinale();
     } else if (phase === 'title') {
       this.hudEl.classList.add('hidden');
       this.renderTitle();
@@ -199,6 +203,20 @@ export class UIManager {
         if (choice) this.game.applyUpgradeAndContinue(choice);
       });
     });
+  }
+
+  private renderFinale(): void {
+    this.overlayEl.classList.remove('hidden');
+    this.overlayEl.innerHTML = `
+      <div class="card pause-card">
+        <h2 class="font-display">Happy Lunar New Year!</h2>
+        <p class="subtitle">Ember caught the Great Spirit. The whole neighborhood is celebrating.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-keep">Keep dancing</button>
+        </div>
+      </div>
+    `;
+    this.overlayEl.querySelector('#btn-keep')!.addEventListener('click', () => this.game.continueAfterFinale());
   }
 
   private renderPause(): void {

@@ -3,6 +3,8 @@ export class DragonAudio {
   private master: GainNode | null = null;
   private muted = false;
   private noteIndex = 0;
+  private drumTimer = 0;
+  private beat = 0;
   private readonly notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
 
   private getContext(): AudioContext | null {
@@ -49,6 +51,15 @@ export class DragonAudio {
     gain.connect(this.master);
     oscillator.start(now);
     oscillator.stop(now + duration + 0.01);
+  }
+
+  public updateDrums(dt: number, boss: boolean): void {
+    this.drumTimer -= dt;
+    if (this.drumTimer > 0) return;
+    this.drumTimer = boss ? 0.22 : 0.34;
+    const accent = this.beat++ % 4 === 0;
+    this.tone(accent ? 110 : 150, 0.14, 'sine', accent ? 0.22 : 0.1, 0.4);
+    if (this.beat % 8 === 0) this.tone(900, 0.08, 'triangle', 0.04, 0.6);
   }
 
   public playPearlPickup(): void {

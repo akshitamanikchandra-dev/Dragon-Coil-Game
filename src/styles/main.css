@@ -114,6 +114,7 @@ body,
   line-height: 1.08;
   background: linear-gradient(180deg, #fff3b0 0%, #ffb703 55%, #e63946 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 10px;
 }
@@ -590,5 +591,16 @@ body,
 
   .stat-item {
     padding: 9px;
+  }
+}
+
+#game-canvas { touch-action: none; }
+.dash-btn { display: none; }
+@media (pointer: coarse) {
+  .dash-btn {
+    display: block; position: fixed; right: 20px; bottom: 28px;
+    width: 84px; height: 84px; border-radius: 50%;
+    border: 2px solid #ffd166; background: #e63946; color: #fff;
+    font-weight: 800; pointer-events: auto; touch-action: none;
   }
 }

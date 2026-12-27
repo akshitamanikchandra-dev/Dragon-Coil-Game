@@ -1,4 +1,4 @@
-export type GamePhase = 'title' | 'tutorial' | 'playing' | 'upgrade' | 'paused' | 'gameover';
+export type GamePhase = 'title' | 'tutorial' | 'playing' | 'upgrade' | 'paused' | 'gameover' | 'finale';
 
 export interface Vec2 {
   x: number;
